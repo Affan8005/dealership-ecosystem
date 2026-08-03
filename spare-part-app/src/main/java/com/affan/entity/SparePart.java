@@ -1,8 +1,16 @@
-package com.affan.dto;
+package com.affan.entity;
 
-public class SparePart { // only necessary info will be provided to client
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
-//    private Long id; // what would client do with id
+@Entity
+public class SparePart {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
 
     private String partName;
 
@@ -12,11 +20,11 @@ public class SparePart { // only necessary info will be provided to client
 
     private Boolean availability;
 
-//    private String manufacturer; // what would client do with manufacturer
+    private String manufacturer;
 
     private Integer stock;
 
-//    private String warehouseLocation; // what would client do with warehouseLocation
+    private String warehouseLocation;
 
     private String compatibleWith;
 
@@ -25,13 +33,16 @@ public class SparePart { // only necessary info will be provided to client
 
     }
 
-    public SparePart(Boolean availability, String category, String compatibleWith, Double cost, String partName, Integer stock) {
+    public SparePart(Boolean availability, String category, String compatibleWith, Double cost,
+                     String manufacturer, String partName, Integer stock, String warehouseLocation) {
         this.availability = availability;
         this.category = category;
         this.compatibleWith = compatibleWith;
         this.cost = cost;
+        this.manufacturer = manufacturer;
         this.partName = partName;
         this.stock = stock;
+        this.warehouseLocation = warehouseLocation;
     }
 
     public Boolean getAvailability() {
@@ -66,6 +77,22 @@ public class SparePart { // only necessary info will be provided to client
         this.compatibleWith = compatibleWith;
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getManufacturer() {
+        return manufacturer;
+    }
+
+    public void setManufacturer(String manufacturer) {
+        this.manufacturer = manufacturer;
+    }
+
     public String getPartName() {
         return partName;
     }
@@ -82,14 +109,25 @@ public class SparePart { // only necessary info will be provided to client
         this.stock = stock;
     }
 
+    public String getWarehouseLocation() {
+        return warehouseLocation;
+    }
+
+    public void setWarehouseLocation(String warehouseLocation) {
+        this.warehouseLocation = warehouseLocation;
+    }
+
     @Override
     public String toString() {
         return "SparePart{" +
                 "availability=" + availability +
+                ", Id=" + id +
                 ", partName='" + partName + '\'' +
                 ", category='" + category + '\'' +
                 ", cost=" + cost +
+                ", manufacturer='" + manufacturer + '\'' +
                 ", stock=" + stock +
+                ", warehouseLocation='" + warehouseLocation + '\'' +
                 ", compatibleWith='" + compatibleWith + '\'' +
                 '}';
     }
