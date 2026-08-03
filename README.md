@@ -3,7 +3,7 @@
 > **Connected. Independent. Scalable.**
 
 <p align="center">
-  <img src="assets/architecture.png" alt="Car Dealership Ecosystem Architecture" width="900"/>
+  <img src="architecture.png" alt="Car Dealership Ecosystem Architecture" width="900"/>
 </p>
 
 ---
