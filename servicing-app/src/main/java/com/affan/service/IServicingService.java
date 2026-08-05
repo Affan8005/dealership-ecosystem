@@ -12,6 +12,8 @@ public interface IServicingService {
 
     public Servicing updateService(Servicing servicing);
 
+    public Servicing updateCarNo(Long id, String carNo);
+
     public String deleteService(Long id);
 
     public Servicing findById(Long id);
