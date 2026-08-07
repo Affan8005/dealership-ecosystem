@@ -1,7 +1,7 @@
 package com.affan.controller;
 
 import com.affan.dto.SparePartDto;
-import com.affan.service.SpareParClientService;
+import com.affan.service.ISpareParClientService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +17,7 @@ import java.util.List;
 public class SparePartClientController {
 
     @Autowired
-    private SpareParClientService service;
+    private ISpareParClientService service;
 
     @GetMapping("/name/{name}")
     public ResponseEntity<SparePartDto> getByName(@PathVariable("name") String name) {

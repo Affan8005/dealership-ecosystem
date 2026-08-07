@@ -2,6 +2,7 @@ package com.affan.service;
 
 import com.affan.dto.SparePartDto;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
@@ -11,6 +12,7 @@ import java.util.List;
 public class SpareParClientService implements ISpareParClientService {
 
     @Autowired
+    @Qualifier("partClient")
     private WebClient webClient;
 
     @Override
