@@ -12,7 +12,7 @@ public interface IServicingService {
 
     public Servicing updateService(Servicing servicing);
 
-    public Servicing updateCarNo(Long id, String carNo);
+    public Servicing updateCarNoAndCustomerName(Long id, String carNo, String CustomerName);
 
     public String deleteService(Long id);
 

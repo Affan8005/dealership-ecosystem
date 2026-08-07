@@ -52,11 +52,13 @@ public class ServicingService implements IServicingService {
     }
 
     @Override
-    public Servicing updateCarNo(Long id, String carNo) { // this will be a patch
+    public Servicing updateCarNoAndCustomerName(Long id, String carNo, String customerName) { // this will be a patch
 
         Servicing service1 = repo.findById(id).orElseThrow(()-> new ServiceNotFoundException("No Servicing found for updation with id: "+id));
 
         service1.setCarNo(carNo);
+
+        service1.setCustomerName(customerName);
 
         return repo.save(service1);
     }
