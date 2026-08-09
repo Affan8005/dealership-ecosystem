@@ -4,6 +4,7 @@ import com.affan.entity.Car;
 import com.affan.enums.Category;
 import com.affan.enums.FuelType;
 import com.affan.service.IShowroomService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +20,7 @@ public class ShowroomController {
     private IShowroomService service;
 
     @PostMapping
-    public ResponseEntity<Car> addCar(@RequestBody Car car) {
+    public ResponseEntity<Car> addCar(@RequestBody @Valid Car car) {
 
         return new ResponseEntity<>(service.addCar(car), HttpStatus.CREATED);
 
@@ -39,8 +40,8 @@ public class ShowroomController {
 
     }
 
-    @PatchMapping
-    public ResponseEntity<Car> updateCar(@RequestBody Car car) {
+    @PutMapping
+    public ResponseEntity<Car> updateCar(@RequestBody @Valid Car car) {
 
         return new ResponseEntity<>(service.updateCar(car), HttpStatus.OK);
 

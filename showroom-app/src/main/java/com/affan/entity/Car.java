@@ -4,6 +4,10 @@ import com.affan.enums.Category;
 import com.affan.enums.DriveType;
 import com.affan.enums.FuelType;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
 public class Car {
@@ -12,29 +16,40 @@ public class Car {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
+    @NotBlank
     private String carName;
 
+    @NotBlank
     private String company;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
     private DriveType driveType;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
     private Category category;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
     private FuelType fuelType;
 
+    @NotNull
     private Boolean inStock;
 
     private String carWarehouseLocation;
 
+    @NotNull
+    @PositiveOrZero
     private Long totalSold;
 
+    @NotNull
+    @Positive
     private Double price;
 
     private String insuranceProvider;
 
+    @NotNull
     private Boolean hasSunroof;
 
 

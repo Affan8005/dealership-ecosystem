@@ -2,6 +2,10 @@ package com.affan.entity;
 
 import com.affan.enums.Status;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -13,13 +17,17 @@ public class Servicing {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
+    @NotBlank
     @Column(unique = true)
     private String carNo;
 
+    @NotBlank
     private String carName;
 
+    @NotBlank
     private String customerName;
 
+    @NotBlank
     @Column(unique = true)
     private String customerPhone;
 
@@ -30,19 +38,24 @@ public class Servicing {
     @Lob
     private String issueDescription;
 
+    @NotEmpty
     @ElementCollection
     private List<String> issueSummary;
 
     @ElementCollection
     private List<String> partsReplaced;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
     private Status status;
 
     private String remarks;
 
+    @NotNull
+    @Positive
     private Double serviceCost;
 
+    @NotBlank
     private String mechanicName;
 
     private String mechanicPhone;

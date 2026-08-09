@@ -49,6 +49,8 @@ public class SparePartErrorController {
 
         details.setBeanError(beanErrors);
 
+        details.setMessage("Invalid Bean Sent");
+
         details.setStatusCode(400);
 
         details.setTimeStamp(LocalDateTime.now());

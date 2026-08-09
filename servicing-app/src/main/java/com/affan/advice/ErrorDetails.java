@@ -1,6 +1,7 @@
 package com.affan.advice;
 
 import java.time.LocalDateTime;
+import java.util.Map;
 
 public class ErrorDetails {
 
@@ -9,6 +10,8 @@ public class ErrorDetails {
     private Integer statusCode;
 
     private LocalDateTime timeStamp;
+
+    private Map<String, String> beanError;
 
 
     public ErrorDetails() {
@@ -38,5 +41,13 @@ public class ErrorDetails {
 
     public void setTimeStamp(LocalDateTime timeStamp) {
         this.timeStamp = timeStamp;
+    }
+
+    public Map<String, String> getBeanError() {
+        return beanError;
+    }
+
+    public void setBeanError(Map<String, String> beanError) {
+        this.beanError = beanError;
     }
 }

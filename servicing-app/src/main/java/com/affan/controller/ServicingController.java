@@ -3,6 +3,8 @@ package com.affan.controller;
 import com.affan.entity.Servicing;
 import com.affan.enums.Status;
 import com.affan.service.IServicingService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,14 +21,14 @@ public class ServicingController {
     private IServicingService service;
 
     @PostMapping
-    public ResponseEntity<Servicing> addService(@RequestBody Servicing servicing) {
+    public ResponseEntity<Servicing> addService(@RequestBody @Valid Servicing servicing) {
 
         return new ResponseEntity<>(service.addService(servicing), HttpStatus.CREATED);
 
     }
 
     @PutMapping
-    public ResponseEntity<Servicing> updateService(@RequestBody Servicing servicing) {
+    public ResponseEntity<Servicing> updateService(@RequestBody @Valid Servicing servicing) {
 
         return new ResponseEntity<>(service.updateService(servicing), HttpStatus.OK);
 
@@ -34,8 +36,8 @@ public class ServicingController {
 
     @PatchMapping("/{id}/car-no/{carno}/cust-name/{customer-name}")
     public ResponseEntity<Servicing> updateCarNoCustomerName(@PathVariable("id") Long id,
-                                                             @PathVariable("carno") String carNo,
-                                                             @PathVariable("customer-name") String customerName) {
+                                                             @PathVariable("carno") @NotBlank String carNo,
+                                                             @PathVariable("customer-name") @NotBlank String customerName) {
 
         return new ResponseEntity<>(service.updateCarNoAndCustomerName(id, carNo, customerName), HttpStatus.OK);
 
