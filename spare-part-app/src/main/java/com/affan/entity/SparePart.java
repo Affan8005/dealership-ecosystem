@@ -4,6 +4,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
 public class SparePart {
@@ -12,20 +16,26 @@ public class SparePart {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
+    @NotBlank
     private String partName;
 
+    @NotBlank
     private String category;
 
+    @Positive
     private Double cost;
 
+    @NotNull
     private Boolean availability;
 
     private String manufacturer;
 
+    @PositiveOrZero
     private Integer stock;
 
     private String warehouseLocation;
 
+    @NotBlank
     private String compatibleWith;
 
 

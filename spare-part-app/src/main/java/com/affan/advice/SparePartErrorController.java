@@ -2,12 +2,18 @@ package com.affan.advice;
 
 import com.affan.controller.SparePartController;
 import com.affan.exception.SparePartNotFoundException;
+import org.jspecify.annotations.Nullable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @RestControllerAdvice(basePackageClasses = SparePartController.class)
 public class SparePartErrorController {
@@ -20,6 +26,33 @@ public class SparePartErrorController {
         details.setStatusCode(404);
         details.setTimeStamp(LocalDateTime.now());
 
+        return new ResponseEntity<>(details, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorDetails> handleMethodArgumentNotValidException(MethodArgumentNotValidException exception) {
+
+//        details.setMessage("Invalid Input");
+//        FieldError fieldError = exception.getBindingResult().getFieldError(); // for single field extraction
+
+        ErrorDetails details = new ErrorDetails();
+
+        Map<String, String> beanErrors = new HashMap<>();
+
+        List<FieldError> fieldErrors =
+                exception.getBindingResult().getFieldErrors(); // for all fields
+
+        for(FieldError fieldError : fieldErrors) {
+            beanErrors.put(fieldError.getField(), fieldError.getDefaultMessage());
+
+        }
+
+        details.setBeanError(beanErrors);
+
+        details.setStatusCode(400);
+
+        details.setTimeStamp(LocalDateTime.now());
+
         return new ResponseEntity<>(details, HttpStatus.BAD_REQUEST);
     }
 
@@ -27,11 +60,13 @@ public class SparePartErrorController {
     public ResponseEntity<ErrorDetails> handleException(Exception exception) {
         ErrorDetails details = new ErrorDetails();
         details.setMessage(exception.getMessage());
-        details.setStatusCode(404);
+        details.setStatusCode(400);
         details.setTimeStamp(LocalDateTime.now());
 
         return new ResponseEntity<>(details, HttpStatus.BAD_REQUEST);
     }
+
+
 
 
 }

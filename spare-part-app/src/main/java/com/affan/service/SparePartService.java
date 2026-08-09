@@ -16,6 +16,7 @@ public class SparePartService implements ISparePartService {
 
     @Override
     public SparePart addPart(SparePart part) {
+
         return repo.save(part);
     }
 

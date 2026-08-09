@@ -2,6 +2,7 @@ package com.affan.controller;
 
 import com.affan.entity.SparePart;
 import com.affan.service.ISparePartService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,12 +18,14 @@ public class SparePartController {
     private ISparePartService service;
 
     @PostMapping
-    public ResponseEntity<SparePart> add(@RequestBody SparePart part) {
+    public ResponseEntity<SparePart> add(@RequestBody
+                                         @Valid SparePart part) {
         return new ResponseEntity<>(service.addPart(part), HttpStatus.CREATED);
     }
 
     @PutMapping
-    public ResponseEntity<SparePart> update(@RequestBody SparePart part) {
+    public ResponseEntity<SparePart> update(@RequestBody
+                                            @Valid SparePart part) {
         return new ResponseEntity<>(service.updatePart(part), HttpStatus.OK);
     }
 
