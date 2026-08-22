@@ -1,4 +1,4 @@
-package com.affan.controller;
+package com.affan.controller.security;
 
 import com.affan.Security.IUserService;
 import com.affan.entity.User;
@@ -12,16 +12,23 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("register")
-public class SecurityController {
+@RequestMapping("auth")
+public class AuthController {
 
     @Autowired
     private IUserService service;
 
-    @PostMapping
+    @PostMapping("/register")
     public ResponseEntity<User> register(@RequestBody @Valid User user) {
 
         return new ResponseEntity<>(service.register(user), HttpStatus.CREATED);
+
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<String> login(@RequestBody @Valid User user) {
+
+        return new ResponseEntity<>(service.verify(user), HttpStatus.OK);
 
     }
 

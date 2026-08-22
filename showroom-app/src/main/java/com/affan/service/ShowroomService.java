@@ -3,7 +3,7 @@ package com.affan.service;
 import com.affan.entity.Car;
 import com.affan.enums.Category;
 import com.affan.enums.FuelType;
-import com.affan.exception.CarNotfoundException;
+import com.affan.exception.CarNotFoundException;
 import com.affan.repo.IShowroomRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -30,7 +30,7 @@ public class ShowroomService implements IShowroomService {
 
     @Override
     public Car updateCar(Car car) {
-        Car car1 = repo.findById(car.getId()).orElseThrow(()-> new CarNotfoundException("Car not found by id: "+car.getId()));
+        Car car1 = repo.findById(car.getId()).orElseThrow(()-> new CarNotFoundException("Car not found by id: "+car.getId()));
         // Only these things can be changed by the authorized person
         car1.setCarName(car.getCarName());
 //        car1.setCategory(car.getCategory()); // HOW THE HELL CAN YOU CHANGE A CATEGORY OR COMPANY OF A CAR THAT'S RIDICULOUS
@@ -58,7 +58,7 @@ public class ShowroomService implements IShowroomService {
     @Override
     public String deleteCar(Long id) {
 
-        repo.findById(id).orElseThrow(()-> new CarNotfoundException("Car not found by id: "+id));
+        repo.findById(id).orElseThrow(()-> new CarNotFoundException("Car not found by id: "+id));
 
         repo.deleteById(id);
 
@@ -69,7 +69,7 @@ public class ShowroomService implements IShowroomService {
     public Car getById(Long id) {
 
         return repo.findById(id)
-                .orElseThrow(()-> new CarNotfoundException("Car not found by id: "+id));
+                .orElseThrow(()-> new CarNotFoundException("Car not found by id: "+id));
     }
 
     @Override
@@ -84,7 +84,7 @@ public class ShowroomService implements IShowroomService {
 
         Car car = repo.findByCarName(carName);
 
-        if (car == null) throw new CarNotfoundException("No Car found by name: "+carName);
+        if (car == null) throw new CarNotFoundException("No Car found by name: "+carName);
 
         return car;
     }
@@ -94,7 +94,7 @@ public class ShowroomService implements IShowroomService {
 
         List<Car> cars = repo.findByCompany(company);
 
-        if (cars.isEmpty()) throw new CarNotfoundException("No Car found of company: "+company);
+        if (cars.isEmpty()) throw new CarNotFoundException("No Car found of company: "+company);
 
         return cars;
     }
@@ -105,7 +105,7 @@ public class ShowroomService implements IShowroomService {
         List<Car> cars = repo.findByInStock(inStock);
 
         if (cars.isEmpty()) throw
-                new CarNotfoundException("No cars found with stock status: " + inStock);
+                new CarNotFoundException("No cars found with stock status: " + inStock);
 
         return cars;
 
@@ -116,7 +116,7 @@ public class ShowroomService implements IShowroomService {
 
         List<Car> cars = repo.findByCarWarehouseLocation(carWarehouseLocation);
 
-        if (cars.isEmpty()) throw new CarNotfoundException("No Car found in : "+carWarehouseLocation+" Warehouse");
+        if (cars.isEmpty()) throw new CarNotFoundException("No Car found in : "+carWarehouseLocation+" Warehouse");
 
         return cars;
     }
@@ -126,7 +126,7 @@ public class ShowroomService implements IShowroomService {
 
         List<Car> cars = repo.findByCategory(category);
 
-        if (cars.isEmpty()) throw new CarNotfoundException("No "+category+" found in stock");
+        if (cars.isEmpty()) throw new CarNotFoundException("No "+category+" found in stock");
 
         return cars;
     }
@@ -136,7 +136,7 @@ public class ShowroomService implements IShowroomService {
 
         List<Car> cars = repo.findByCategoryAndHasSunroof(category, hasSunroof);
 
-        if (cars.isEmpty()) throw new CarNotfoundException("No " + category + " cars found matching Sunroof availability: " + hasSunroof);
+        if (cars.isEmpty()) throw new CarNotFoundException("No " + category + " cars found matching Sunroof availability: " + hasSunroof);
 
         return cars;
     }
@@ -146,7 +146,7 @@ public class ShowroomService implements IShowroomService {
 
         List<Car> cars = repo.findByCategoryAndFuelType(category, fuelType);
 
-        if (cars.isEmpty()) throw new CarNotfoundException("No " + category + " cars found matching Fuel type: " + fuelType);
+        if (cars.isEmpty()) throw new CarNotFoundException("No " + category + " cars found matching Fuel type: " + fuelType);
 
         return cars;
     }
@@ -157,7 +157,7 @@ public class ShowroomService implements IShowroomService {
         List<Car> cars = repo.findByTotalSoldLessThan(totalSold);
 
         if (cars.isEmpty()) throw
-                new CarNotfoundException("No Cars found with total unit sold less than "+totalSold);
+                new CarNotFoundException("No Cars found with total unit sold less than "+totalSold);
 
         return cars;
     }
@@ -167,7 +167,7 @@ public class ShowroomService implements IShowroomService {
 
         List<Car> cars = repo.findByPriceLessThan(price);
 
-        if (cars.isEmpty()) throw new CarNotfoundException("No Cars found within budget "+price);
+        if (cars.isEmpty()) throw new CarNotFoundException("No Cars found within budget "+price);
 
         return cars;
     }
@@ -177,7 +177,7 @@ public class ShowroomService implements IShowroomService {
 
         List<Car> cars = repo.findByPriceBetween(minPrice, maxPrice);
 
-        if (cars.isEmpty()) throw new CarNotfoundException("No Cars found in the price range ₹" + minPrice + " - ₹" + maxPrice);
+        if (cars.isEmpty()) throw new CarNotFoundException("No Cars found in the price range ₹" + minPrice + " - ₹" + maxPrice);
 
         return cars;
     }
@@ -187,7 +187,7 @@ public class ShowroomService implements IShowroomService {
 
         List<Car> cars = repo.findByHasSunroof(hasSunroof);
 
-        if (cars.isEmpty()) throw new CarNotfoundException("No Cars found with Sunroof availability "+hasSunroof);
+        if (cars.isEmpty()) throw new CarNotFoundException("No Cars found with Sunroof availability "+hasSunroof);
 
         return cars;
     }
@@ -197,7 +197,7 @@ public class ShowroomService implements IShowroomService {
 
         List<Car> cars = repo.findByPriceLessThanAndHasSunroof(price, hasSunroof);
 
-        if (cars.isEmpty()) throw new CarNotfoundException("No Cars found with price  "+price+" and Sunroof availability: "+hasSunroof);
+        if (cars.isEmpty()) throw new CarNotFoundException("No Cars found with price  "+price+" and Sunroof availability: "+hasSunroof);
 
         return cars;
     }
@@ -207,7 +207,7 @@ public class ShowroomService implements IShowroomService {
 
         List<Car> cars = repo.findByFuelType(fuelType);
 
-        if (cars.isEmpty()) throw new CarNotfoundException("No Car found with Fuel Type "+fuelType);
+        if (cars.isEmpty()) throw new CarNotFoundException("No Car found with Fuel Type "+fuelType);
 
         return cars;
     }
@@ -217,7 +217,7 @@ public class ShowroomService implements IShowroomService {
 
         List<Car> cars = repo.findByFuelTypeAndInStock(fuelType, inStock);
 
-        if (cars.isEmpty()) throw new CarNotfoundException("No Car found with Fuel Type "+fuelType+" and Stock status: "+inStock);
+        if (cars.isEmpty()) throw new CarNotFoundException("No Car found with Fuel Type "+fuelType+" and Stock status: "+inStock);
 
         return cars;
     }

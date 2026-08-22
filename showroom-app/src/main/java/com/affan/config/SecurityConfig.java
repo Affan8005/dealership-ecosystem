@@ -23,14 +23,17 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
 
-        http.csrf(customizer -> customizer.disable());
+        http
+                .csrf(customizer -> customizer.disable())
 
-        http.authorizeHttpRequests(auth-> auth.anyRequest().authenticated());
+                .authorizeHttpRequests(request-> request
+                        .requestMatchers("/auth/register", "/auth/login").permitAll()
+                        .anyRequest().authenticated())
 
-        http.sessionManagement(session->
-                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+                .sessionManagement(session->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
-        http.httpBasic(Customizer.withDefaults());
+                .httpBasic(Customizer.withDefaults());
 
         return http.build();
     }
