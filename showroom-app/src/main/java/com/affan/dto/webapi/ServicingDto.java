@@ -1,4 +1,4 @@
-package com.affan.dto;
+package com.affan.dto.webapi;
 
 import com.affan.enums.Status;
 

@@ -1,5 +1,6 @@
-package com.affan.Security;
+package com.affan.security;
 
+import com.affan.dto.auth.LoginRequest;
 import com.affan.entity.User;
 
 import java.util.List;
@@ -16,6 +17,6 @@ public interface IUserService {
 
     List<User> getAll();
 
-    String verify(User user);
+    String verify(LoginRequest request);
 
 }

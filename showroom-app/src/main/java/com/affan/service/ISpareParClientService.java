@@ -1,6 +1,6 @@
 package com.affan.service;
 
-import com.affan.dto.SparePartDto;
+import com.affan.dto.webapi.SparePartDto;
 
 import java.util.List;
 

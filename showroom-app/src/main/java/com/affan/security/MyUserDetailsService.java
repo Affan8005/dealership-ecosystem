@@ -1,4 +1,4 @@
-package com.affan.Security;
+package com.affan.security;
 
 import com.affan.entity.User;
 import com.affan.repo.IUserRepo;

@@ -1,4 +1,4 @@
-package com.affan.Security;
+package com.affan.security;
 
 import com.affan.entity.User;
 import org.jspecify.annotations.Nullable;
@@ -8,7 +8,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.Collections;
-import java.util.List;
 
 public class UserPrincipal implements UserDetails {
 

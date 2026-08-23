@@ -1,6 +1,7 @@
 package com.affan.controller.security;
 
-import com.affan.Security.IUserService;
+import com.affan.dto.auth.LoginRequest;
+import com.affan.security.IUserService;
 import com.affan.entity.User;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,9 +27,9 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestBody @Valid User user) {
+    public ResponseEntity<String> login(@RequestBody @Valid LoginRequest request) {
 
-        return new ResponseEntity<>(service.verify(user), HttpStatus.OK);
+        return new ResponseEntity<>(service.verify(request), HttpStatus.OK);
 
     }
 

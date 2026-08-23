@@ -1,6 +1,6 @@
 package com.affan.controller.security;
 
-import com.affan.Security.IUserService;
+import com.affan.security.IUserService;
 import com.affan.entity.User;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;

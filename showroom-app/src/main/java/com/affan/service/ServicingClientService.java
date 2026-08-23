@@ -1,6 +1,6 @@
 package com.affan.service;
 
-import com.affan.dto.ServicingDto;
+import com.affan.dto.webapi.ServicingDto;
 import com.affan.enums.Status;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;

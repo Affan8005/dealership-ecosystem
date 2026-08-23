@@ -1,6 +1,6 @@
 package com.affan.controller.web;
 
-import com.affan.dto.SparePartDto;
+import com.affan.dto.webapi.SparePartDto;
 import com.affan.service.ISpareParClientService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
