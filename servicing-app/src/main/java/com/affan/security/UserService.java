@@ -1,5 +1,6 @@
 package com.affan.security;
 
+import com.affan.dto.auth.LoginRequest;
 import com.affan.entity.User;
 import com.affan.exception.UserNotFoundException;
 import com.affan.repo.IUserRepo;
@@ -68,5 +69,17 @@ public class UserService implements IUserService{
 
         return repo.findAll();
 
+    }
+
+    @Override
+    public String verify(LoginRequest request) {
+
+        User user = repo.findByUsername(request.getUsername());
+
+        if (user == null) {
+            return "User Not found";
+        }
+
+        return "Login Successful";
     }
 }

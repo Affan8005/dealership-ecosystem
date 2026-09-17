@@ -1,5 +1,6 @@
 package com.affan.security;
 
+import com.affan.dto.auth.LoginRequest;
 import com.affan.entity.User;
 
 import java.util.List;
@@ -15,5 +16,7 @@ public interface IUserService{
     String deleteUser(Long id);
 
     List<User> getAll();
+
+    String verify(LoginRequest request);
 
 }

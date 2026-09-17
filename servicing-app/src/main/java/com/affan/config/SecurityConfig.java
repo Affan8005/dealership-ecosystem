@@ -25,7 +25,7 @@ public class SecurityConfig {
                 .csrf(customizer -> customizer.disable())
 
                 .authorizeHttpRequests(request-> request
-                        .requestMatchers("/auth/register", "/auth/login").permitAll()
+                        .requestMatchers("/service-auth/register", "/service-auth/login").permitAll()
                         .anyRequest().authenticated())
 
                 .sessionManagement(session ->
