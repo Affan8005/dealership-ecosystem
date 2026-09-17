@@ -1,4 +1,4 @@
-package com.affan.controller;
+package com.affan.controller.web;
 
 import com.affan.entity.Servicing;
 import com.affan.enums.Status;
