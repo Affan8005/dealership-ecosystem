@@ -2,6 +2,7 @@ package com.affan.service;
 
 import com.affan.dto.webapi.ServicingDto;
 import com.affan.enums.Status;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
@@ -14,6 +15,13 @@ import java.util.List;
 public class ServicingClientService implements IServicingClientService {
 
     @Autowired
+    private HttpServletRequest request;
+
+    private String getAuthHeader() {
+        return request.getHeader("Authorization");
+    }
+
+    @Autowired
     @Qualifier("serviceClient")
     private WebClient webClient;
 
@@ -23,6 +31,8 @@ public class ServicingClientService implements IServicingClientService {
         return webClient.get()
 
                 .uri("/car-no/{car-no}",carNo)
+
+                .header("Authorization", getAuthHeader())
 
                 .retrieve()
 
@@ -38,6 +48,8 @@ public class ServicingClientService implements IServicingClientService {
         return webClient.get()
 
                 .uri("/car/name/{car-name}",carName)
+
+                .header("Authorization", getAuthHeader())
 
                 .retrieve()
 
@@ -56,6 +68,8 @@ public class ServicingClientService implements IServicingClientService {
 
                 .uri("/customer/name/{customer-name}",customerName)
 
+                .header("Authorization", getAuthHeader())
+
                 .retrieve()
 
                 .bodyToMono(ServicingDto.class)
@@ -70,6 +84,8 @@ public class ServicingClientService implements IServicingClientService {
         return webClient.get()
 
                 .uri("")
+
+                .header("Authorization", getAuthHeader())
 
                 .retrieve()
 
@@ -87,6 +103,8 @@ public class ServicingClientService implements IServicingClientService {
 
                 .uri("/customer/phone/{customer-phone}",customerPhone)
 
+                .header("Authorization", getAuthHeader())
+
                 .retrieve()
 
                 .bodyToMono(ServicingDto.class)
@@ -101,6 +119,8 @@ public class ServicingClientService implements IServicingClientService {
         return webClient.get()
 
                 .uri("/date/entry/{doe}",DOE)
+
+                .header("Authorization", getAuthHeader())
 
                 .retrieve()
 
@@ -119,6 +139,8 @@ public class ServicingClientService implements IServicingClientService {
 
                 .uri("/date/delivery/{dod}",DOD)
 
+                .header("Authorization", getAuthHeader())
+
                 .retrieve()
 
                 .bodyToFlux(ServicingDto.class)
@@ -135,6 +157,8 @@ public class ServicingClientService implements IServicingClientService {
         return webClient.get()
 
                 .uri("/status/{status}",status)
+
+                .header("Authorization", getAuthHeader())
 
                 .retrieve()
 
