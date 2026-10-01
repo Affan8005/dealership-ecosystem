@@ -2,6 +2,7 @@ package com.affan.advice;
 
 import com.affan.controller.SparePartController;
 import com.affan.exception.SparePartNotFoundException;
+import com.affan.exception.UserNotFoundException;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -58,11 +59,31 @@ public class SparePartErrorController {
         return new ResponseEntity<>(details, HttpStatus.BAD_REQUEST);
     }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorDetails> handleException(Exception exception) {
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<ErrorDetails> handleUserNotFoundException(UserNotFoundException exception) {
+
         ErrorDetails details = new ErrorDetails();
+
         details.setMessage(exception.getMessage());
+
+        details.setStatusCode(404);
+
+        details.setTimeStamp(LocalDateTime.now());
+
+        return new ResponseEntity<>(details, HttpStatus.NOT_FOUND);
+
+    }
+
+    @ExceptionHandler(Exception.class)
+
+    public ResponseEntity<ErrorDetails> handleException(Exception exception) {
+
+        ErrorDetails details = new ErrorDetails();
+
+        details.setMessage(exception.getMessage());
+
         details.setStatusCode(400);
+
         details.setTimeStamp(LocalDateTime.now());
 
         return new ResponseEntity<>(details, HttpStatus.BAD_REQUEST);
