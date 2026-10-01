@@ -5,6 +5,9 @@ import com.affan.entity.User;
 import com.affan.exception.UserNotFoundException;
 import com.affan.repo.IUserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +18,12 @@ public class UserService implements IUserService {
 
     @Autowired
     private IUserRepo repo;
+
+    @Autowired
+    private JWTService jwtService;
+
+    @Autowired
+    private AuthenticationManager authManager;
 
     BCryptPasswordEncoder bCrypt = new BCryptPasswordEncoder(12);
 
@@ -66,6 +75,13 @@ public class UserService implements IUserService {
 
     @Override
     public String verify(LoginRequest request) {
-        return "";
+
+        Authentication authentication =
+                authManager.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
+
+        if (authentication.isAuthenticated())
+            return jwtService.generateToken(request.getUsername());
+        else
+            return "Failed";
     }
 }
