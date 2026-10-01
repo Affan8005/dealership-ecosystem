@@ -1,6 +1,7 @@
 package com.affan.service;
 
 import com.affan.dto.webapi.SparePartDto;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
@@ -12,6 +13,13 @@ import java.util.List;
 public class SpareParClientService implements ISpareParClientService {
 
     @Autowired
+    private HttpServletRequest request;
+
+    private String getAuthHeader() {
+        return request.getHeader("Authorization");
+    }
+
+    @Autowired
     @Qualifier("partClient")
     private WebClient webClient;
 
@@ -21,6 +29,8 @@ public class SpareParClientService implements ISpareParClientService {
         return webClient.get()
 
                 .uri("/name/{name}",name)
+
+                .header("Authorization", getAuthHeader())
 
                 .retrieve()
 
@@ -34,6 +44,8 @@ public class SpareParClientService implements ISpareParClientService {
         return webClient.get()
 
                 .uri("")
+
+                .header("Authorization", getAuthHeader())
 
                 .retrieve()
 
@@ -51,6 +63,8 @@ public class SpareParClientService implements ISpareParClientService {
 
                 .uri("/availability/{availability}",availability)
 
+                .header("Authorization", getAuthHeader())
+
                 .retrieve()
 
                 .bodyToFlux(SparePartDto.class)
@@ -67,6 +81,8 @@ public class SpareParClientService implements ISpareParClientService {
 
                 .uri("/category/{category}",category)
 
+                .header("Authorization", getAuthHeader())
+
                 .retrieve()
 
                 .bodyToFlux(SparePartDto.class)
@@ -82,6 +98,8 @@ public class SpareParClientService implements ISpareParClientService {
         return webClient.get()
 
                 .uri("/compatibile-with/{compatibleWith}",compatibleWith)
+
+                .header("Authorization", getAuthHeader())
 
                 .retrieve()
 
