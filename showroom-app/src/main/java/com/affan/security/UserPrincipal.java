@@ -19,7 +19,7 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return Collections.singleton(new SimpleGrantedAuthority("USERS"));
+        return Collections.singleton(new SimpleGrantedAuthority("ROLE_"+user.getRole().name())); // ROLE_ is just as naming convection
     }
 
     @Override

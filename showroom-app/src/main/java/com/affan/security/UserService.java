@@ -76,13 +76,21 @@ public class UserService implements IUserService{
 
     public String verify(LoginRequest request) {
 
-        Authentication authentication =
-                authManager.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
+//        User u1 = repo.findByUsername(request.getUsername());
 
-        if (authentication.isAuthenticated())
-            return jwtService.generateToken(request.getUsername());
-        else
+        Authentication authentication =
+                authManager.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(),
+                        request.getPassword()));
+
+        if (authentication.isAuthenticated()) {
+
+            return jwtService.generateToken(request.getUsername(),
+                    authentication.getAuthorities()); // getting the role
+
+        } else {
+
             return "Failed";
 
+        }
     }
 }

@@ -1,7 +1,9 @@
 package com.affan.entity;
 
+import com.affan.enums.Role;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 public class User {
@@ -19,6 +21,10 @@ public class User {
 
     @NotBlank
     private String password;
+
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    private Role role;
 
     public String getPassword() {
         return password;
@@ -44,6 +50,14 @@ public class User {
         this.name = name;
     }
 
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
     public Long getId() {
         return id;
     }
@@ -52,9 +66,10 @@ public class User {
         this.id = id;
     }
 
-    public User(String name, String password, String username) {
+    public User(String name, String password, Role role, String username) {
         this.name = name;
         this.password = password;
+        this.role = role;
         this.username = username;
     }
 
@@ -64,9 +79,11 @@ public class User {
     @Override
     public String toString() {
         return "User{" +
-                "username='" + username + '\'' +
+                "id=" + id +
+                ", username='" + username + '\'' +
                 ", name='" + name + '\'' +
                 ", password='" + password + '\'' +
+                ", role=" + role +
                 '}';
     }
 }
