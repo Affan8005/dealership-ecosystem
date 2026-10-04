@@ -4,10 +4,10 @@ import com.affan.filter.JwtFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -30,21 +30,42 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
 
-        http
+        return http
                 .csrf(customizer -> customizer.disable())
 
-                .authorizeHttpRequests(request-> request
+                .authorizeHttpRequests(request -> request
+
                         .requestMatchers("/auth/register", "/auth/login").permitAll()
-                        .anyRequest().authenticated())
+
+                        .requestMatchers("/users/**")
+                        .hasRole("SUPER_ADMIN")
+
+                        .requestMatchers(HttpMethod.POST, "/cars/**")
+                        .hasAnyRole("SHOWROOM_ADMIN", "SUPER_ADMIN")
+
+                        .requestMatchers(HttpMethod.PUT, "/cars/**")
+                        .hasAnyRole("SHOWROOM_ADMIN", "SUPER_ADMIN")
+
+                        .requestMatchers(HttpMethod.DELETE, "/cars/**")
+                        .hasAnyRole("SHOWROOM_ADMIN", "SUPER_ADMIN")
+
+                        .requestMatchers("/cars/**")
+                        .hasAnyRole("SHOWROOM_USER", "SHOWROOM_ADMIN", "SUPER_ADMIN")
+
+                        .requestMatchers("/car-parts/**", "/car-service/**")
+                        .hasAnyRole("SHOWROOM_USER", "SHOWROOM_ADMIN", "SUPER_ADMIN")
+
+                        .anyRequest().denyAll()
+                )
 
                 .sessionManagement(session->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
 
-                .httpBasic(Customizer.withDefaults());
+                .build();
 
-        return http.build();
+//                .httpBasic(Customizer.withDefaults());
     }
 
     @Bean
