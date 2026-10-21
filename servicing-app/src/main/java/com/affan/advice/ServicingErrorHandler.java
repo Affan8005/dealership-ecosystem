@@ -1,6 +1,7 @@
 package com.affan.advice;
 
 import com.affan.exception.ServiceNotFoundException;
+import com.affan.exception.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -51,6 +52,21 @@ public class ServicingErrorHandler {
         details.setTimeStamp(LocalDateTime.now());
 
         return new ResponseEntity<>(details, HttpStatus.BAD_REQUEST);
+
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<ErrorDetails> handleUserNotFoundException(UserNotFoundException exception) {
+
+        ErrorDetails details = new ErrorDetails();
+
+        details.setMessage(exception.getMessage());
+
+        details.setStatusCode(404);
+
+        details.setTimeStamp(LocalDateTime.now());
+
+        return new ResponseEntity<>(details, HttpStatus.NOT_FOUND);
 
     }
 
