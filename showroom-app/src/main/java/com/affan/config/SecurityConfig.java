@@ -35,26 +35,45 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(request -> request
 
-                        .requestMatchers("/auth/register", "/auth/login").permitAll()
+                        // Authentication endpoints
+                        .requestMatchers("/auth/login").permitAll()
 
+                        // Only SUPER_ADMIN can add new user
+                        .requestMatchers("/auth/register").hasRole("SUPER_ADMIN")
+
+                        // User management: SUPER_ADMIN only
                         .requestMatchers("/users/**")
                         .hasRole("SUPER_ADMIN")
 
+                        // Create cars
                         .requestMatchers(HttpMethod.POST, "/cars/**")
                         .hasAnyRole("SHOWROOM_ADMIN", "SUPER_ADMIN")
 
+                        // Update cars
                         .requestMatchers(HttpMethod.PUT, "/cars/**")
                         .hasAnyRole("SHOWROOM_ADMIN", "SUPER_ADMIN")
 
+                        // Delete cars
                         .requestMatchers(HttpMethod.DELETE, "/cars/**")
                         .hasAnyRole("SHOWROOM_ADMIN", "SUPER_ADMIN")
 
-                        .requestMatchers("/cars/**")
-                        .hasAnyRole("SHOWROOM_USER", "SHOWROOM_ADMIN", "SUPER_ADMIN")
+                        // Read car data
+                        .requestMatchers(HttpMethod.GET, "/cars/**")
+                        .hasAnyRole(
+                                "SHOWROOM_USER",
+                                "SHOWROOM_ADMIN",
+                                "SUPER_ADMIN"
+                        )
 
-                        .requestMatchers("/car-parts/**", "/car-service/**")
-                        .hasAnyRole("SHOWROOM_USER", "SHOWROOM_ADMIN", "SUPER_ADMIN")
+                        // Cross-app spare-part data: admins only
+                        .requestMatchers("/car-parts/**")
+                        .hasAnyRole("SHOWROOM_ADMIN", "SUPER_ADMIN")
 
+                        // Cross-app servicing data: admins only
+                        .requestMatchers("/car-service/**")
+                        .hasAnyRole("SHOWROOM_ADMIN", "SUPER_ADMIN")
+
+                        // Deny all unlisted requests
                         .anyRequest().denyAll()
                 )
 
