@@ -4,6 +4,7 @@ import com.affan.exception.CarNotFoundException;
 import com.affan.exception.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -74,6 +75,21 @@ public class ShowroomErrorHandler {
         return new ResponseEntity<>(details, HttpStatus.NOT_FOUND);
 
     }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ErrorDetails> handleBadCredentials(BadCredentialsException exception) {
+
+        ErrorDetails details = new ErrorDetails();
+
+        details.setMessage("Invalid username or password");
+
+        details.setStatusCode(401);
+
+        details.setTimeStamp(LocalDateTime.now());
+
+        return new ResponseEntity<>(details, HttpStatus.UNAUTHORIZED);
+    }
+
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorDetails> handleException(Exception exception) {
