@@ -64,7 +64,8 @@ public class SecurityConfig {
                         .hasAnyRole(
                                 "SUPER_ADMIN",
                                 "SERVICING_ADMIN",
-                                "SERVICING_USER"
+                                "SERVICING_USER",
+                                "SHOWROOM_ADMIN"
                         )
 
                         // Cross-app spare-part data: admins only
