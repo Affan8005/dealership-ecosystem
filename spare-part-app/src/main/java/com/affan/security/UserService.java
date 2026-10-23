@@ -80,7 +80,8 @@ public class UserService implements IUserService {
                 authManager.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
 
         if (authentication.isAuthenticated())
-            return jwtService.generateToken(request.getUsername());
+            return jwtService.generateToken(request.getUsername(),
+                    authentication.getAuthorities());
         else
             return "Failed";
     }

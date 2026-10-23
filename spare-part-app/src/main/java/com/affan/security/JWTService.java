@@ -5,10 +5,12 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
+import java.util.Collection;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -20,9 +22,15 @@ public class JWTService {
     @Value("${jwt.secret}")
     private String secretKey;
 
-    public String generateToken(String username) {
+    public String generateToken(String username, Collection<? extends GrantedAuthority> role) {
 
         Map<String, Object> claims = new HashMap<>();
+
+        claims.put("role",
+                role.stream()
+                        .map(GrantedAuthority::getAuthority)
+                        .filter(authority -> authority.startsWith("ROLE_"))
+                        .toList());
 
         return Jwts.builder()
                 .claims()
@@ -47,6 +55,12 @@ public class JWTService {
     public String extractUsername(String token) {
         // extract the username from jwt token
         return extractClaim(token, Claims::getSubject);
+    }
+
+    public Collection<String> extractRole(String token) {
+
+        return extractClaim(token, claims -> claims.get("role", Collection.class));
+
     }
 
     private <T> T extractClaim(String token, Function<Claims, T> claimResolver) {
