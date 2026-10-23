@@ -1,10 +1,10 @@
 package com.affan.advice;
 
-import com.affan.controller.web.SparePartController;
 import com.affan.exception.SparePartNotFoundException;
 import com.affan.exception.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@RestControllerAdvice(basePackageClasses = SparePartController.class)
+@RestControllerAdvice
 public class SparePartErrorController {
 
     @ExceptionHandler(SparePartNotFoundException.class)
@@ -71,6 +71,20 @@ public class SparePartErrorController {
 
         return new ResponseEntity<>(details, HttpStatus.NOT_FOUND);
 
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ErrorDetails> handleBadCredentials(BadCredentialsException exception) {
+
+        ErrorDetails details = new ErrorDetails();
+
+        details.setMessage("Invalid username or password");
+
+        details.setStatusCode(401);
+
+        details.setTimeStamp(LocalDateTime.now());
+
+        return new ResponseEntity<>(details, HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(Exception.class)

@@ -60,7 +60,9 @@ public class SecurityConfig {
                         .hasAnyRole(
                                 "SPARE_PART_USER",
                                 "SPARE_PART_ADMIN",
-                                "SUPER_ADMIN"
+                                "SUPER_ADMIN",
+                                "SHOWROOM_ADMIN",
+                                "SERVICING_ADMIN"
                         )
 
                         // Deny all unlisted requests
