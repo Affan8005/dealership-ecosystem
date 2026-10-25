@@ -5,9 +5,11 @@ import com.affan.entity.User;
 import com.affan.exception.UserNotFoundException;
 import com.affan.repo.IUserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -76,21 +78,34 @@ public class UserService implements IUserService{
 
     public String verify(LoginRequest request) {
 
-//        User u1 = repo.findByUsername(request.getUsername());
-
+        // 1. Authenticate Credentials
         Authentication authentication =
-                authManager.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(),
-                        request.getPassword()));
+                authManager.authenticate(new UsernamePasswordAuthenticationToken(
+                        request.getUsername(),
+                        request.getPassword()
+                ));
 
-        if (authentication.isAuthenticated()) {
+        // 2. Check whether the role can log in to the showroom
+        List<String> allowedRoles = List.of( // Only these roles are allowed to log in from this app
+                "ROLE_SUPER_ADMIN",
+                "ROLE_SHOWROOM_ADMIN",
+                "ROLE_SHOWROOM_USER"
+        );
 
-            return jwtService.generateToken(request.getUsername(),
-                    authentication.getAuthorities()); // getting the role
+        boolean allowed = authentication.getAuthorities()
+                .stream()
+                .map(GrantedAuthority::getAuthority)
+                .anyMatch(allowedRoles::contains);
 
-        } else {
-
-            return "Failed";
-
+        if (!allowed) {
+            throw new AccessDeniedException("This account can't log in to the Showroom app");
         }
+
+        // 3. Generate JWT only after both checks pass
+        return jwtService.generateToken(
+                authentication.getName(),
+                authentication.getAuthorities()); // getting the role
+
+
     }
 }
