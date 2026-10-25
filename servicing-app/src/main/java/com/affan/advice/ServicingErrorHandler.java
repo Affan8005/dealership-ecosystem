@@ -4,6 +4,7 @@ import com.affan.exception.ServiceNotFoundException;
 import com.affan.exception.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -83,6 +84,21 @@ public class ServicingErrorHandler {
         details.setTimeStamp(LocalDateTime.now());
 
         return new ResponseEntity<>(details, HttpStatus.UNAUTHORIZED);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ErrorDetails> handleAccessDenied(
+            AccessDeniedException exception) {
+
+        ErrorDetails details = new ErrorDetails();
+
+        details.setMessage(exception.getMessage());
+
+        details.setStatusCode(403);
+
+        details.setTimeStamp(LocalDateTime.now());
+
+        return new ResponseEntity<>(details, HttpStatus.FORBIDDEN);
     }
 
     @ExceptionHandler(Exception.class)
