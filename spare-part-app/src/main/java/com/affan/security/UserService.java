@@ -5,9 +5,11 @@ import com.affan.entity.User;
 import com.affan.exception.UserNotFoundException;
 import com.affan.repo.IUserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -79,10 +81,24 @@ public class UserService implements IUserService {
         Authentication authentication =
                 authManager.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
 
-        if (authentication.isAuthenticated())
-            return jwtService.generateToken(request.getUsername(),
-                    authentication.getAuthorities());
-        else
-            return "Failed";
+        List<String> allowedRoles = List.of(
+                "ROLE_SUPER_ADMIN",
+                "ROLE_SPARE_PART_ADMIN",
+                "ROLE_SPARE_PART_USER"
+        );
+
+        boolean allowed = authentication.getAuthorities()
+                .stream()
+                .map(GrantedAuthority::getAuthority)
+                .anyMatch(allowedRoles::contains);
+
+        if (!allowed) {
+            throw new AccessDeniedException("This account can't log in to the Spare Part app");
+        }
+
+        return jwtService.generateToken(
+                authentication.getName(),
+                authentication.getAuthorities());
+
     }
 }
