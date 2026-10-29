@@ -10,6 +10,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -104,6 +105,20 @@ public class ShowroomErrorHandler {
         details.setTimeStamp(LocalDateTime.now());
 
         return new ResponseEntity<>(details, HttpStatus.FORBIDDEN);
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ErrorDetails> handleNoResourceFound(NoResourceFoundException exception) {
+
+        ErrorDetails details = new ErrorDetails();
+
+        details.setMessage("Endpoint not found");
+
+        details.setStatusCode(404);
+
+        details.setTimeStamp(LocalDateTime.now());
+
+        return new ResponseEntity<>(details, HttpStatus.NOT_FOUND);
     }
 
 

@@ -74,7 +74,7 @@ public class SecurityConfig {
                         .hasAnyRole("SHOWROOM_ADMIN", "SUPER_ADMIN")
 
                         // Deny all unlisted requests
-                        .anyRequest().denyAll()
+                        .anyRequest().permitAll()
                 )
 
                 .sessionManagement(session->
