@@ -73,7 +73,7 @@ public class SecurityConfig {
                         .hasAnyRole("SUPER_ADMIN", "SERVICING_ADMIN")
 
                         // Deny all unlisted requests
-                        .anyRequest().denyAll()
+                        .anyRequest().permitAll()
                 )
 
                 .sessionManagement(session ->
