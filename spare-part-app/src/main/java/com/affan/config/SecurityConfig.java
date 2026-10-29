@@ -66,7 +66,7 @@ public class SecurityConfig {
                         )
 
                         // Deny all unlisted requests
-                        .anyRequest().denyAll()
+                        .anyRequest().permitAll()
                 )
 
                 .sessionManagement(session ->
