@@ -5,6 +5,8 @@ import com.affan.enums.Category;
 import com.affan.enums.FuelType;
 import com.affan.exception.CarNotFoundException;
 import com.affan.repo.IShowroomRepo;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,6 +14,8 @@ import java.util.List;
 
 @Service
 public class ShowroomService implements IShowroomService {
+
+    private static final Logger log = LoggerFactory.getLogger(ShowroomService.class);
 
     @Autowired
     private IShowroomRepo repo;
@@ -24,7 +28,11 @@ public class ShowroomService implements IShowroomService {
     @Override
     public Car addCar(Car car) {
 
-        return repo.save(car);
+        Car savedCar = repo.save(car);
+
+        log.info("New Car added: {}", savedCar.getCarName());
+
+        return savedCar;
 
     }
 
@@ -52,7 +60,11 @@ public class ShowroomService implements IShowroomService {
 
         car1.setPrice(car.getPrice()); // OBVIOUSLY
 
-        return repo.save(car1);
+        repo.save(car1);
+
+        log.info("Car was updated: {}",car1.getId());
+
+        return car1;
     }
 
     @Override
@@ -61,6 +73,8 @@ public class ShowroomService implements IShowroomService {
         repo.findById(id).orElseThrow(()-> new CarNotFoundException("Car not found by id: "+id));
 
         repo.deleteById(id);
+
+        log.info("Car was Deleted: {}", id);
 
         return "Car deleted Successfully by id: "+id;
     }

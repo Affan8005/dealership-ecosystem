@@ -2,6 +2,8 @@ package com.affan.advice;
 
 import com.affan.exception.CarNotFoundException;
 import com.affan.exception.UserNotFoundException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -20,6 +22,8 @@ import java.util.Map;
 @RestControllerAdvice
 public class ShowroomErrorHandler {
 
+    private static final Logger log = LoggerFactory.getLogger(ShowroomErrorHandler.class);
+
     @ExceptionHandler(CarNotFoundException.class)
     public ResponseEntity<ErrorDetails> handleCarNotfoundException(CarNotFoundException exception) {
 
@@ -30,6 +34,8 @@ public class ShowroomErrorHandler {
         details.setStatusCode(404);
 
         details.setTimeStamp(LocalDateTime.now());
+
+        log.debug("Car lookup failed: {}", exception.getMessage());
 
         return new ResponseEntity<>(details, HttpStatus.NOT_FOUND);
 
@@ -59,6 +65,8 @@ public class ShowroomErrorHandler {
 
         details.setTimeStamp(LocalDateTime.now());
 
+        log.warn("Request validation failed: {}", beanErrors);
+
         return new ResponseEntity<>(details, HttpStatus.BAD_REQUEST);
 
     }
@@ -73,6 +81,8 @@ public class ShowroomErrorHandler {
         details.setStatusCode(404);
 
         details.setTimeStamp(LocalDateTime.now());
+
+        log.warn(exception.getMessage());
 
         return new ResponseEntity<>(details, HttpStatus.NOT_FOUND);
 
@@ -89,6 +99,8 @@ public class ShowroomErrorHandler {
 
         details.setTimeStamp(LocalDateTime.now());
 
+        log.warn("Authentication failed: Invalid credentials");
+
         return new ResponseEntity<>(details, HttpStatus.UNAUTHORIZED);
     }
 
@@ -104,6 +116,8 @@ public class ShowroomErrorHandler {
 
         details.setTimeStamp(LocalDateTime.now());
 
+        log.warn(exception.getMessage());
+
         return new ResponseEntity<>(details, HttpStatus.FORBIDDEN);
     }
 
@@ -118,18 +132,26 @@ public class ShowroomErrorHandler {
 
         details.setTimeStamp(LocalDateTime.now());
 
+        log.debug("Endpoint not found: {}", exception.getResourcePath());
+
         return new ResponseEntity<>(details, HttpStatus.NOT_FOUND);
     }
 
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorDetails> handleException(Exception exception) {
+
         ErrorDetails details = new ErrorDetails();
-        details.setMessage(exception.getMessage());
-        details.setStatusCode(400);
+
+        details.setMessage("An unexpected error occurred");
+
+        details.setStatusCode(500);
+
         details.setTimeStamp(LocalDateTime.now());
 
-        return new ResponseEntity<>(details, HttpStatus.BAD_REQUEST);
+        log.error("Unexpected application behaviour ", exception);
+
+        return new ResponseEntity<>(details, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
 }
