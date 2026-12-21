@@ -4,6 +4,8 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -17,6 +19,8 @@ import java.util.function.Function;
 @Service
 public class JWTService {
 
+    private static final Logger log = LoggerFactory.getLogger(JWTService.class);
+
     @Value("${jwt.secret}")
     private String secretKey;
 
@@ -29,8 +33,6 @@ public class JWTService {
 //            SecretKey sk = keyGen.generateKey();
 //
 //            secretKey = Base64.getEncoder().encodeToString(sk.getEncoded());
-//
-//            System.out.println(secretKey);
 //
 //        } catch (NoSuchAlgorithmException e) {
 //
@@ -91,11 +93,13 @@ public class JWTService {
     }
 
     public boolean validateToken(String token, UserDetails userDetails) {
+        log.trace("Starting JWT validation");
         final String userName = extractUsername(token);
         return (userName.equals(userDetails.getUsername()) && !isTokenExpired(token));
     }
 
     private boolean isTokenExpired(String token) {
+        log.trace("Token's validity checking");
         return extractExpiration(token).before(new Date());
     }
 
