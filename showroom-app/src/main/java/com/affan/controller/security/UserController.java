@@ -34,7 +34,7 @@ public class UserController {
     @PutMapping
     public ResponseEntity<User> update(@RequestBody @Valid User user) {
 
-        return new ResponseEntity<>(service.updateUser(user), HttpStatus.CREATED);
+        return new ResponseEntity<>(service.updateUser(user), HttpStatus.OK);
 
     }
 
