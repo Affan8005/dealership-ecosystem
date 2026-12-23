@@ -4,6 +4,8 @@ import com.affan.entity.Servicing;
 import com.affan.enums.Status;
 import com.affan.exception.ServiceNotFoundException;
 import com.affan.repo.IServicingRepo;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -13,17 +15,34 @@ import java.util.List;
 @Service
 public class ServicingService implements IServicingService {
 
+    private static final Logger log = LoggerFactory.getLogger(ServicingService.class);
+
     @Autowired
     private IServicingRepo repo;
 
     @Override
     public Servicing addService(Servicing servicing) {
 
-        if (servicing.getStatus() == null) servicing.setStatus(Status.RECEIVED); // cause if the user doesn't provide any status the system will generate it
+        if (servicing.getStatus() == null) {
 
-        if (servicing.getDateOfEntry() == null) servicing.setDateOfEntry(LocalDate.now()); // this is use ful as u wanna know when was the car added on system when user sent the date it can be tampered but when system generates It's what the date today is
+            servicing.setStatus(Status.RECEIVED); // cause if the user doesn't provide any status the system will generate it
 
-        return repo.save(servicing);
+            log.debug("Default servicing status assigned: RECEIVED");
+
+        }
+
+        if (servicing.getDateOfEntry() == null) {
+
+            servicing.setDateOfEntry(LocalDate.now()); // this is useful as u wanna know when was the car added on system when user sent the date it can be tampered but when system generates It's what the date today is
+
+            log.debug("Date of entry assigned automatically");
+
+        }
+        Servicing savedService = repo.save(servicing);
+
+        log.info("Servicing record added: {}", servicing.getId());
+
+        return savedService;
 
     }
 
@@ -47,7 +66,11 @@ public class ServicingService implements IServicingService {
 
         service1.setServiceCost(servicing.getServiceCost());
 
-        return repo.save(service1);
+        Servicing updatedService = repo.save(service1);
+
+        log.info("Servicing record updated: {}", updatedService.getId());
+
+        return updatedService;
 
     }
 
@@ -60,7 +83,11 @@ public class ServicingService implements IServicingService {
 
         service1.setCustomerName(customerName);
 
-        return repo.save(service1);
+        Servicing patchedService = repo.save(service1);
+
+        log.info("Car number and Customer updated for servicing record: {}", patchedService.getId());
+
+        return patchedService;
     }
 
 
@@ -70,6 +97,8 @@ public class ServicingService implements IServicingService {
         repo.findById(id).orElseThrow(()-> new ServiceNotFoundException("No Servicing found for deletion with id: "+id));
 
         repo.deleteById(id);
+
+        log.info("Servicing record deleted: {}", id);
 
         return "Servicing deleted with id: "+id;
     }
