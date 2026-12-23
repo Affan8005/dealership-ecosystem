@@ -4,20 +4,21 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
-import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
-import java.security.NoSuchAlgorithmException;
-import java.security.PublicKey;
 import java.util.*;
 import java.util.function.Function;
 
 @Service
 public class JWTService {
+
+    private static final Logger log = LoggerFactory.getLogger(JWTService.class);
 
     @Value("${jwt.secret}")
     private String secretKey;
@@ -63,6 +64,7 @@ public class JWTService {
     private SecretKey getKey() {
 
         byte[] keyBytes = Decoders.BASE64.decode(secretKey);
+
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
@@ -78,21 +80,31 @@ public class JWTService {
     }
 
     private <T> T extractClaim(String token, Function<Claims, T> claimResolver) {
+
         final Claims claims = extractAllClaims(token);
+
         return claimResolver.apply(claims);
     }
 
     private Claims extractAllClaims(String token) {
+
         return Jwts.parser()
                 .verifyWith( getKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
+
     }
 
     public boolean validateToken(String token, UserDetails userDetails) {
+
+        log.trace("Validating JWT");
+
+
         final String userName = extractUsername(token);
+
         return (userName.equals(userDetails.getUsername()) && !isTokenExpired(token));
+
     }
 
     private boolean isTokenExpired(String token) {
