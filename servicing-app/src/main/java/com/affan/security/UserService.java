@@ -4,6 +4,8 @@ import com.affan.dto.auth.LoginRequest;
 import com.affan.entity.User;
 import com.affan.exception.UserNotFoundException;
 import com.affan.repo.IUserRepo;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -17,6 +19,9 @@ import java.util.List;
 
 @Service
 public class UserService implements IUserService{
+
+    private static final Logger log = LoggerFactory.getLogger(UserService.class);
+
     @Autowired
     private IUserRepo repo;
 
@@ -33,7 +38,11 @@ public class UserService implements IUserService{
 
         user.setPassword(bcrypt.encode(user.getPassword()));
 
-        return repo.save(user);
+        User newUser = repo.save(user);
+
+        log.info("New User registered with id: {}", newUser.getId());
+
+        return newUser;
 
     }
 
@@ -55,7 +64,11 @@ public class UserService implements IUserService{
 
         user1.setName(user.getName());
 
-        return repo.save(user1);
+        User updatedUser = repo.save(user1);
+
+        log.info("User updated with id: {}", updatedUser.getId());
+
+        return updatedUser;
     }
 
     @Override
@@ -64,6 +77,8 @@ public class UserService implements IUserService{
         repo.findById(id).orElseThrow(()-> new UserNotFoundException("user not found with id: "+id));
 
         repo.deleteById(id);
+
+        log.info("User deleted with id: {}", id);
 
         return "User deleted with id: "+id;
     }
@@ -78,8 +93,12 @@ public class UserService implements IUserService{
     @Override
     public String verify(LoginRequest request) {
 
+        log.debug("Login request received");
+
         Authentication authentication =
                 authManager.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
+
+        log.trace("User credentials authenticated");
 
         List<String> allowedRoles = List.of( // Only these roles are allowed to log in from this app
                 "ROLE_SUPER_ADMIN",
@@ -93,12 +112,18 @@ public class UserService implements IUserService{
                 .anyMatch(allowedRoles::contains);
 
         if (!allowed) {
-            throw new AccessDeniedException("This account can't log in to the Showroom app");
+            throw new AccessDeniedException("This account can't log in to the Servicing app");
         }
 
-        return jwtService.generateToken(
+        log.trace("User role validated");
+
+        String token = jwtService.generateToken(
                 authentication.getName(),
                 authentication.getAuthorities());
+
+        log.info("User login successful");
+
+        return token;
 
     }
 }
