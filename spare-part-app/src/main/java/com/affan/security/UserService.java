@@ -4,6 +4,8 @@ import com.affan.dto.LoginRequest;
 import com.affan.entity.User;
 import com.affan.exception.UserNotFoundException;
 import com.affan.repo.IUserRepo;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -17,6 +19,8 @@ import java.util.List;
 
 @Service
 public class UserService implements IUserService {
+
+    private static final Logger log = LoggerFactory.getLogger(UserService.class);
 
     @Autowired
     private IUserRepo repo;
@@ -34,7 +38,11 @@ public class UserService implements IUserService {
 
         user.setPassword(bCrypt.encode(user.getPassword()));
 
-        return repo.save(user);
+        User newUser = repo.save(user);
+
+        log.info("New user registered with id: {}", newUser.getId());
+
+        return newUser;
 
     }
 
@@ -57,7 +65,11 @@ public class UserService implements IUserService {
 
         user1.setName(user.getName());
 
-        return repo.save(user1);
+        User updatedUser = repo.save(user1);
+
+        log.info("User updated with id: {}", updatedUser.getId());
+
+        return updatedUser;
     }
 
     @Override
@@ -67,19 +79,27 @@ public class UserService implements IUserService {
 
         repo.deleteById(id);
 
+        log.info("User deleted with id: {}", id);
+
         return "User deleted with id: "+id;
     }
 
     @Override
     public List<User> getAll() {
+
         return repo.findAll();
+
     }
 
     @Override
     public String verify(LoginRequest request) {
 
+        log.debug("Login request received");
+
         Authentication authentication =
                 authManager.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
+
+        log.trace("User credentials authenticated");
 
         List<String> allowedRoles = List.of(
                 "ROLE_SUPER_ADMIN",
@@ -96,9 +116,15 @@ public class UserService implements IUserService {
             throw new AccessDeniedException("This account can't log in to the Spare Part app");
         }
 
-        return jwtService.generateToken(
+        log.trace("User role validated");
+
+        String token = jwtService.generateToken(
                 authentication.getName(),
                 authentication.getAuthorities());
+
+        log.info("User login successful");
+
+        return token;
 
     }
 }
