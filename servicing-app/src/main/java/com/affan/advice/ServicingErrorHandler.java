@@ -2,6 +2,8 @@ package com.affan.advice;
 
 import com.affan.exception.ServiceNotFoundException;
 import com.affan.exception.UserNotFoundException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -20,14 +22,20 @@ import java.util.Map;
 @RestControllerAdvice
 public class ServicingErrorHandler {
 
+    private static final Logger log = LoggerFactory.getLogger(ServicingErrorHandler.class);
+
     @ExceptionHandler(ServiceNotFoundException.class)
     public ResponseEntity<ErrorDetails> handleServiceNotFoundException(ServiceNotFoundException exception) {
 
         ErrorDetails details = new ErrorDetails();
 
         details.setMessage(exception.getMessage());
+
         details.setStatusCode(404);
+
         details.setTimeStamp(LocalDateTime.now());
+
+        log.debug("Servicing record lookup failed");
 
         return new ResponseEntity<>(details, HttpStatus.NOT_FOUND);
 
@@ -54,6 +62,8 @@ public class ServicingErrorHandler {
 
         details.setTimeStamp(LocalDateTime.now());
 
+        log.warn("Request validation failed: {}", beanErrors);
+
         return new ResponseEntity<>(details, HttpStatus.BAD_REQUEST);
 
     }
@@ -68,6 +78,8 @@ public class ServicingErrorHandler {
         details.setStatusCode(404);
 
         details.setTimeStamp(LocalDateTime.now());
+
+        log.debug("User lookup failed");
 
         return new ResponseEntity<>(details, HttpStatus.NOT_FOUND);
 
@@ -84,6 +96,8 @@ public class ServicingErrorHandler {
 
         details.setTimeStamp(LocalDateTime.now());
 
+        log.warn("User authentication failed");
+
         return new ResponseEntity<>(details, HttpStatus.UNAUTHORIZED);
     }
 
@@ -99,6 +113,8 @@ public class ServicingErrorHandler {
 
         details.setTimeStamp(LocalDateTime.now());
 
+        log.warn(exception.getMessage());
+
         return new ResponseEntity<>(details, HttpStatus.FORBIDDEN);
     }
 
@@ -113,17 +129,25 @@ public class ServicingErrorHandler {
 
         details.setTimeStamp(LocalDateTime.now());
 
+        log.debug("Invalid endpoint hit");
+
         return new ResponseEntity<>(details, HttpStatus.NOT_FOUND);
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorDetails> handleException(Exception exception) {
+
         ErrorDetails details = new ErrorDetails();
+
         details.setMessage(exception.getMessage());
-        details.setStatusCode(400);
+
+        details.setStatusCode(500);
+
         details.setTimeStamp(LocalDateTime.now());
 
-        return new ResponseEntity<>(details, HttpStatus.BAD_REQUEST);
+        log.error("Unexpected application error", exception);
+
+        return new ResponseEntity<>(details, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
 }
