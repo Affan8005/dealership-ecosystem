@@ -3,6 +3,8 @@ package com.affan.service;
 import com.affan.entity.SparePart;
 import com.affan.exception.SparePartNotFoundException;
 import com.affan.repo.ISparePartRepo;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,27 +13,47 @@ import java.util.List;
 @Service
 public class SparePartService implements ISparePartService {
 
+    private static final Logger log = LoggerFactory.getLogger(SparePartService.class);
+
     @Autowired
     private ISparePartRepo repo;
 
     @Override
     public SparePart addPart(SparePart part) {
 
-        return repo.save(part);
+        SparePart savedPart = repo.save(part);
+
+        log.info("New spare part added: {}", savedPart.getPartName());
+
+        return savedPart;
     }
 
     @Override
     public SparePart updatePart(SparePart part) {
+
         SparePart part1 = repo.findById(part.getId()).orElseThrow(()-> new SparePartNotFoundException("Spare Part not found with id: "+part.getId()));
+
         part1.setPartName(part.getPartName());
+
         part1.setAvailability(part.getAvailability());
+
         part1.setCategory(part.getCategory());
+
         part1.setCost(part.getCost());
+
         part1.setStock(part.getStock());
+
         part1.setWarehouseLocation(part.getWarehouseLocation());
+
         part1.setCompatibleWith(part.getCompatibleWith());
+
         part1.setManufacturer(part.getManufacturer());
-        return repo.save(part1);
+
+        SparePart updatedPart = repo.save(part1);
+
+        log.info("Spare part updated with id: {}", updatedPart.getId());
+
+        return updatedPart;
     }
 
     @Override
@@ -53,6 +75,8 @@ public class SparePartService implements ISparePartService {
                         new SparePartNotFoundException("Spare Part not found with id: " + id));
 
         repo.deleteById(id);
+
+        log.info("Spare part deleted with id: {}", id);
 
         return "Spare Part deleted with id: " + id;
     }
