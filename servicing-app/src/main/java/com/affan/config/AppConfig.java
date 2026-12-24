@@ -2,6 +2,7 @@ package com.affan.config;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.function.client.ExchangeFilterFunction;
@@ -38,10 +39,10 @@ public class AppConfig {
     }
 
     @Bean
-    public WebClient webClient() {
+    public WebClient webClient(@Value("${app.spare-part.url}") String url) {
 
         return WebClient.builder()
-                .baseUrl("http://localhost:8484/parts")
+                .baseUrl(url)
                 .filter(loggingFilter("spare-part-app"))
                 .build();
 
